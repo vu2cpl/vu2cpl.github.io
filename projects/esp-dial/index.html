@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP Dial — Flex / SDR tuning dial in Rust · VU2CPL</title>
+<meta name="description" content="Rust firmware that turns the Guition JC3636K718C round knob display into a tuning dial for a FlexRadio, UberSDR or OpenWebRX receiver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bb5c13644c834a9fb621de380f7e5597"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><span>VU2CPL</span> · Manoj</a>
+  <div class="nav-links">
+    <a href="/#about">About</a>
+    <a href="/#station">Station</a>
+    <a href="/#log">Log</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#writings">Writings</a>
+    <a href="/dxcc/">VU DXCC</a>
+    <details class="nav-dd">
+      <summary title="Listen live on VU2CPL's WebSDR — HF and VHF">WebSDR</summary>
+      <div class="nav-dd-menu">
+        <a href="https://vu2cpl.tunnel.ubersdr.org/?freq=7150000&amp;mode=lsb&amp;bwl=-2700&amp;bwh=-50&amp;zoom_freq=7150000&amp;zoom_bw=500.0" target="_blank" rel="noopener" title="HF WebSDR — RX-888 + LZ1AQ active loop, 0–30 MHz">HF — 0–30 MHz</a>
+        <a href="https://vu2cpl.ddns.net:8873/" target="_blank" rel="noopener" title="VHF WebSDR — 2 m / 70 cm / airband / FM, SDRplay RSP2 + MSi2500 (OpenWebRX+)">VHF — 2 m / 70 cm / air / FM</a>
+      </div>
+    </details>
+    <a href="/#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="proj-page">
+  <a class="proj-back" href="/#projects">&larr; All projects</a>
+  <h1>ESP Dial — Flex / SDR tuning dial in Rust</h1>
+  <div class="proj-meta"><span class="status-badge status-active">Active</span></div>
+  <div class="proj-body">
+    <p><strong>A tuning knob for your radio.</strong> ESP Dial turns a small round touch screen with a big knob into a tuning dial. You turn the knob and the frequency moves, the way it does on a real VFO. You tap the screen to change band, mode or filter. It works with a FlexRadio on your network, or with an online receiver (UberSDR or OpenWebRX) anywhere in the world, and needs no computer next to it once it is set up.</p>
+    <p>The board is a ready-made Guition JC3636K718C: an ESP32-S3, a 1.85-inch round screen (360 × 360) and a rotary knob in one case. I bought mine from the <a href="https://www.aliexpress.com/item/1005011771382178.html" target="_blank" rel="noopener">GUITION Official Store on AliExpress</a>. The firmware is written in Rust (esp-hal, embassy).</p>
+  </div>
+  <div class="proj-shots">
+    <figure>
+      <a class="shack-zoom" href="screens.png" data-caption="Flex TRX, UberSDR Receiver and the TX meters, drawn from the firmware's own drawing code">
+        <img src="screens.png" alt="Three ESP Dial screens: Flex TRX with the panadapter and TALK button, UberSDR Receiver with the waterfall, and the TX screen with LP-700 power and SWR and the SPE amplifier state" loading="lazy">
+      </a>
+      <figcaption>Flex TRX · UberSDR Receiver · TX meters (LP-700, SPE)</figcaption>
+    </figure>
+  </div>
+  <div class="proj-shots-label">Five modes</div>
+  <div class="proj-body">
+    <ul style="margin:0 0 1.25rem 1.25rem;list-style:disc;max-width:70ch;">
+      <li><strong>Flex Controller</strong>: the knob tunes your Flex radio (SmartSDR API, or AetherSDR over TCI). You hear the radio as you do now.</li>
+      <li><strong>Flex TRX</strong>: the dial is a small Flex client of its own. It shows the panadapter, plays the radio's audio on its speaker, and transmits from its built-in mic when you tap TALK. Experimental.</li>
+      <li><strong>UberSDR Controller</strong>: the knob tunes the UberSDR web page in your browser, over USB or Bluetooth.</li>
+      <li><strong>UberSDR Receiver</strong>: the dial tunes an UberSDR receiver and plays the audio on its own speaker.</li>
+      <li><strong>OWRX Receiver</strong>: the dial picks a public OpenWebRX receiver, nearest first from your locator, and plays its audio.</li>
+    </ul>
+    <p>Away from home the dial reaches your Flex through its own WireGuard client or FlexRadio SmartLink. On transmit it can show forward power and SWR from an LP-500 / LP-700 wattmeter and the state of an SPE amplifier. You give it your callsign and grid locator once: the callsign names the dial (Bluetooth, the Flex station, the setup hotspot) and the locator sorts receivers by distance.</p>
+    <p>Updates come over Wi-Fi: menu, Firmware, Install. The dial writes the new image to its spare slot and goes back to the old one by itself if the new one does not stay up. Your settings stay.</p>
+  </div>
+  <div class="proj-shots-label">What you need</div>
+  <div class="proj-body">
+    <ul style="margin:0 0 1.25rem 1.25rem;list-style:disc;max-width:70ch;">
+      <li>The dial: a <a href="https://www.aliexpress.com/item/1005011771382178.html" target="_blank" rel="noopener">Guition JC3636K718C</a>.</li>
+      <li>A USB-C <em>data</em> cable for the first install (a charge-only cable will not work).</li>
+      <li>A computer with Python 3.8 or later: macOS, Windows, Linux or a Raspberry Pi. No Rust toolchain needed.</li>
+      <li>The code and installer: <a href="https://github.com/vu2cpl/esp-rs" target="_blank" rel="noopener">github.com/vu2cpl/esp-rs</a>.</li>
+    </ul>
+    <p>Download the repo, open the <code>install</code> folder and run <code>python3 install.py</code> (on Windows, <code>py install.py</code>). It asks for your callsign, Wi-Fi, start mode and radio, then flashes the dial in one pass. Skip Wi-Fi and the dial starts its own setup hotspot, so you can finish from your phone.</p>
+    <p>Free software under the GPL, version 3 or later. Builds on M9PSY (madpsy)'s <a href="https://github.com/madpsy/ubersdr_dial" target="_blank" rel="noopener">UberSDR Dial</a> firmware for the same board: its pin map, display set-up, UberSDR screen and menu.</p>
+  </div>
+  <div class="proj-actions">
+        <a class="repo-btn" href="https://github.com/vu2cpl/esp-rs" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View repo on GitHub
+        </a>
+  </div>
+  <div class="project-tags"><span class="proj-tag">ESP32-S3</span><span class="proj-tag">Rust</span><span class="proj-tag">esp-hal</span><span class="proj-tag">embassy</span><span class="proj-tag">FlexRadio</span><span class="proj-tag">UberSDR</span><span class="proj-tag">OpenWebRX</span><span class="proj-tag">Opus</span><span class="proj-tag">WireGuard</span><span class="proj-tag">SmartLink</span><span class="proj-tag">OTA</span></div>
+  <a class="proj-back proj-back-bottom" href="/#projects">&larr; All projects</a>
+</main>
+
+<footer>
+  <span>VU2CPL · Manoj Ramawarrier</span> · Bengaluru, India · MK83TE<br>
+  Licenced 1993 &nbsp;·&nbsp;
+  <a href="https://www.qrz.com/db/VU2CPL">QRZ</a> &nbsp;·&nbsp;
+  <a href="https://clublog.org/logsearch/VU2CPL">Clublog</a> &nbsp;·&nbsp;
+  <a href="https://hamphotos.com">HamPhotos</a>
+  <br><br>73
+</footer>
+
+
+<!-- Lightbox: click any .shack-zoom anchor to open at full resolution -->
+<div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="Screenshot viewer">
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <img alt="">
+  <div class="lightbox-caption"></div>
+</div>
+<script src="/assets/lightbox.js"></script>
+
+</body>
+</html>
