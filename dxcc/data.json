@@ -1,8 +1,8 @@
 {
-  "as_on": "01 Nov 2026",
-  "previous_as_on": "02 Oct 2026",
-  "date_token": "20261101",
-  "generated_at": "2026-11-01T14:34:46+00:00",
+  "as_on": "02 Dec 2026",
+  "previous_as_on": "01 Nov 2026",
+  "date_token": "20261202",
+  "generated_at": "2026-12-02T05:01:16+00:00",
   "columns": [
     "Mix",
     "Ph",
@@ -751,6 +751,36 @@
     },
     {
       "sno": 31,
+      "callsign": "VU3WUA",
+      "Mix": 189,
+      "Ph": null,
+      "CW": null,
+      "Dig": 189,
+      "Sat": null,
+      "160": null,
+      "80": null,
+      "40": null,
+      "30": null,
+      "20": null,
+      "17": 120,
+      "15": 104,
+      "12": 125,
+      "10": 122,
+      "6": null,
+      "Chal": null,
+      "Hon": null,
+      "changes": [
+        "Mix",
+        "Dig",
+        "17",
+        "15",
+        "12",
+        "10"
+      ],
+      "is_new": false
+    },
+    {
+      "sno": 32,
       "callsign": "VU2BMS",
       "Mix": null,
       "Ph": 188,
@@ -773,7 +803,7 @@
       "is_new": false
     },
     {
-      "sno": 32,
+      "sno": 33,
       "callsign": "VU2MB",
       "Mix": 188,
       "Ph": null,
@@ -796,7 +826,7 @@
       "is_new": false
     },
     {
-      "sno": 33,
+      "sno": 34,
       "callsign": "VU2BGG",
       "Mix": 186,
       "Ph": null,
@@ -819,7 +849,7 @@
       "is_new": false
     },
     {
-      "sno": 34,
+      "sno": 35,
       "callsign": "VU2JXL",
       "Mix": 184,
       "Ph": null,
@@ -835,29 +865,6 @@
       "15": null,
       "12": null,
       "10": null,
-      "6": null,
-      "Chal": null,
-      "Hon": null,
-      "changes": [],
-      "is_new": false
-    },
-    {
-      "sno": 35,
-      "callsign": "VU3WUA",
-      "Mix": 178,
-      "Ph": null,
-      "CW": null,
-      "Dig": 178,
-      "Sat": null,
-      "160": null,
-      "80": null,
-      "40": null,
-      "30": null,
-      "20": null,
-      "17": 116,
-      "15": null,
-      "12": 123,
-      "10": 118,
       "6": null,
       "Chal": null,
       "Hon": null,
@@ -930,9 +937,7 @@
       "6": null,
       "Chal": null,
       "Hon": null,
-      "changes": [
-        "Mix"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
