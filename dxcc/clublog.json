@@ -1,8 +1,8 @@
 {
   "source": "clublog",
-  "as_on": "08 Dec 2026",
-  "previous_as_on": "07 Dec 2026",
-  "generated_at": "2026-12-08T13:28:15+00:00",
+  "as_on": "09 Dec 2026",
+  "previous_as_on": "08 Dec 2026",
+  "generated_at": "2026-12-09T15:07:43+00:00",
   "columns": [
     "160",
     "80",
@@ -68,12 +68,7 @@
       "linked_count": 8,
       "is_linked": true,
       "op_name": "Prasad Rajagopal",
-      "changes": [
-        "30",
-        "17",
-        "12",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -145,12 +140,7 @@
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Manoj Ramawarrier",
-      "changes": [
-        "40",
-        "30",
-        "15",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -165,17 +155,17 @@
       "20": 298,
       "17": 253,
       "15": 297,
-      "12": 254,
+      "12": 255,
       "10": 276,
       "6": 119,
       "total": 318,
-      "slots": 1931,
+      "slots": 1932,
       "years": "43 yrs",
       "linked_count": 0,
       "is_linked": false,
       "op_name": "Mohan",
       "changes": [
-        "80",
+        "12",
         "slots"
       ],
       "is_new": false
@@ -249,10 +239,7 @@
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Adersh",
-      "changes": [
-        "17",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -324,15 +311,7 @@
       "linked_count": 0,
       "is_linked": false,
       "op_name": "AJAYA GUPTA",
-      "changes": [
-        "80",
-        "30",
-        "20",
-        "17",
-        "15",
-        "10",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -404,12 +383,7 @@
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Ranjth Unnikrishnan",
-      "changes": [
-        "20",
-        "12",
-        "10",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -486,7 +460,7 @@
     },
     {
       "sno": 18,
-      "rank": 1038,
+      "rank": 1039,
       "callsign": "VU2TUM",
       "160": 0,
       "80": 2,
@@ -510,7 +484,7 @@
     },
     {
       "sno": 19,
-      "rank": 1048,
+      "rank": 1049,
       "callsign": "VU3CAU",
       "160": 1,
       "80": 47,
@@ -534,7 +508,7 @@
     },
     {
       "sno": 20,
-      "rank": 1087,
+      "rank": 1088,
       "callsign": "VU3WUA",
       "160": 0,
       "80": 0,
@@ -558,7 +532,7 @@
     },
     {
       "sno": 21,
-      "rank": 1118,
+      "rank": 1119,
       "callsign": "VU2JAW",
       "160": 0,
       "80": 0,
@@ -582,7 +556,7 @@
     },
     {
       "sno": 22,
-      "rank": 1135,
+      "rank": 1136,
       "callsign": "VU2KPH",
       "160": 0,
       "80": 0,
@@ -606,7 +580,7 @@
     },
     {
       "sno": 23,
-      "rank": 1173,
+      "rank": 1174,
       "callsign": "VU25EE",
       "160": 0,
       "80": 0,
@@ -630,7 +604,7 @@
     },
     {
       "sno": 24,
-      "rank": 1180,
+      "rank": 1181,
       "callsign": "VU2EEI",
       "160": 0,
       "80": 4,
@@ -654,7 +628,7 @@
     },
     {
       "sno": 25,
-      "rank": 1210,
+      "rank": 1211,
       "callsign": "VU2ORO",
       "160": 0,
       "80": 1,
@@ -678,7 +652,7 @@
     },
     {
       "sno": 26,
-      "rank": 1409,
+      "rank": 1411,
       "callsign": "VU2GHO",
       "160": 0,
       "80": 4,
@@ -702,7 +676,7 @@
     },
     {
       "sno": 27,
-      "rank": 1484,
+      "rank": 1485,
       "callsign": "VU3SPD",
       "160": 0,
       "80": 3,
@@ -726,7 +700,7 @@
     },
     {
       "sno": 28,
-      "rank": 1500,
+      "rank": 1501,
       "callsign": "VU2ABE",
       "160": 0,
       "80": 0,
@@ -750,31 +724,36 @@
     },
     {
       "sno": 29,
-      "rank": 1543,
+      "rank": 1538,
       "callsign": "VU27MJ",
       "160": 0,
       "80": 0,
       "60": 0,
       "40": 3,
       "30": 1,
-      "20": 73,
+      "20": 75,
       "17": 23,
-      "15": 84,
+      "15": 85,
       "12": 31,
       "10": 105,
       "6": 0,
-      "total": 128,
-      "slots": 320,
+      "total": 129,
+      "slots": 323,
       "years": "1 yrs",
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Manojit Nag",
-      "changes": [],
+      "changes": [
+        "20",
+        "15",
+        "total",
+        "slots"
+      ],
       "is_new": false
     },
     {
       "sno": 30,
-      "rank": 1826,
+      "rank": 1827,
       "callsign": "VU2ADV",
       "160": 0,
       "80": 0,
