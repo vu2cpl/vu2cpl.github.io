@@ -1,8 +1,8 @@
 {
   "source": "clublog",
-  "as_on": "16 Dec 2026",
-  "previous_as_on": "15 Dec 2026",
-  "generated_at": "2026-12-16T13:36:33+00:00",
+  "as_on": "17 Dec 2026",
+  "previous_as_on": "16 Dec 2026",
+  "generated_at": "2026-12-17T08:38:51+00:00",
   "columns": [
     "160",
     "80",
@@ -164,10 +164,7 @@
       "linked_count": 0,
       "is_linked": false,
       "op_name": "Mohan",
-      "changes": [
-        "80",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -311,10 +308,7 @@
       "linked_count": 0,
       "is_linked": false,
       "op_name": "AJAYA GUPTA",
-      "changes": [
-        "80",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -343,7 +337,7 @@
     },
     {
       "sno": 13,
-      "rank": 577,
+      "rank": 578,
       "callsign": "VU2MB",
       "160": 58,
       "80": 131,
@@ -367,7 +361,7 @@
     },
     {
       "sno": 14,
-      "rank": 635,
+      "rank": 636,
       "callsign": "VU2OY",
       "160": 18,
       "80": 29,
@@ -376,22 +370,25 @@
       "30": 39,
       "20": 220,
       "17": 201,
-      "15": 193,
+      "15": 194,
       "12": 163,
       "10": 170,
       "6": 32,
       "total": 270,
-      "slots": 1276,
+      "slots": 1277,
       "years": "14 yrs",
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Ranjth Unnikrishnan",
-      "changes": [],
+      "changes": [
+        "15",
+        "slots"
+      ],
       "is_new": false
     },
     {
       "sno": 15,
-      "rank": 656,
+      "rank": 657,
       "callsign": "VU22DX",
       "160": 13,
       "80": 1,
@@ -415,7 +412,7 @@
     },
     {
       "sno": 16,
-      "rank": 681,
+      "rank": 682,
       "callsign": "VU2TMP",
       "160": 2,
       "80": 54,
@@ -439,7 +436,7 @@
     },
     {
       "sno": 17,
-      "rank": 692,
+      "rank": 693,
       "callsign": "VU3RGB",
       "160": 0,
       "80": 74,
@@ -463,7 +460,7 @@
     },
     {
       "sno": 18,
-      "rank": 1040,
+      "rank": 1041,
       "callsign": "VU2TUM",
       "160": 0,
       "80": 2,
@@ -487,7 +484,7 @@
     },
     {
       "sno": 19,
-      "rank": 1051,
+      "rank": 1052,
       "callsign": "VU3CAU",
       "160": 1,
       "80": 47,
@@ -554,10 +551,7 @@
       "linked_count": 0,
       "is_linked": false,
       "op_name": "Jojith Mathew",
-      "changes": [
-        "40",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -738,18 +732,21 @@
       "40": 3,
       "30": 1,
       "20": 75,
-      "17": 24,
+      "17": 25,
       "15": 85,
       "12": 32,
       "10": 106,
       "6": 0,
       "total": 131,
-      "slots": 326,
+      "slots": 327,
       "years": "1 yrs",
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Manojit Nag",
-      "changes": [],
+      "changes": [
+        "17",
+        "slots"
+      ],
       "is_new": false
     },
     {
