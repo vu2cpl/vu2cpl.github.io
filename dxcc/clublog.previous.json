@@ -1,8 +1,8 @@
 {
   "source": "clublog",
-  "as_on": "17 Dec 2026",
-  "previous_as_on": "16 Dec 2026",
-  "generated_at": "2026-12-17T08:38:51+00:00",
+  "as_on": "18 Dec 2026",
+  "previous_as_on": "17 Dec 2026",
+  "generated_at": "2026-12-18T08:31:08+00:00",
   "columns": [
     "160",
     "80",
@@ -148,7 +148,7 @@
       "rank": 338,
       "callsign": "VU2DCC",
       "160": 0,
-      "80": 22,
+      "80": 23,
       "60": 0,
       "40": 218,
       "30": 200,
@@ -159,12 +159,15 @@
       "10": 276,
       "6": 119,
       "total": 318,
-      "slots": 1939,
+      "slots": 1940,
       "years": "43 yrs",
       "linked_count": 0,
       "is_linked": false,
       "op_name": "Mohan",
-      "changes": [],
+      "changes": [
+        "80",
+        "slots"
+      ],
       "is_new": false
     },
     {
@@ -193,7 +196,7 @@
     },
     {
       "sno": 7,
-      "rank": 394,
+      "rank": 395,
       "callsign": "VU2WJ",
       "160": 1,
       "80": 89,
@@ -361,27 +364,28 @@
     },
     {
       "sno": 14,
-      "rank": 636,
+      "rank": 632,
       "callsign": "VU2OY",
       "160": 18,
       "80": 29,
       "60": 0,
       "40": 211,
       "30": 39,
-      "20": 220,
+      "20": 221,
       "17": 201,
       "15": 194,
       "12": 163,
       "10": 170,
       "6": 32,
-      "total": 270,
-      "slots": 1277,
+      "total": 271,
+      "slots": 1278,
       "years": "14 yrs",
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Ranjth Unnikrishnan",
       "changes": [
-        "15",
+        "20",
+        "total",
         "slots"
       ],
       "is_new": false
@@ -676,7 +680,7 @@
     },
     {
       "sno": 27,
-      "rank": 1488,
+      "rank": 1487,
       "callsign": "VU3SPD",
       "160": 0,
       "80": 3,
@@ -700,7 +704,7 @@
     },
     {
       "sno": 28,
-      "rank": 1505,
+      "rank": 1504,
       "callsign": "VU2ABE",
       "160": 0,
       "80": 0,
@@ -724,7 +728,7 @@
     },
     {
       "sno": 29,
-      "rank": 1525,
+      "rank": 1524,
       "callsign": "VU27MJ",
       "160": 0,
       "80": 0,
@@ -743,10 +747,7 @@
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Manojit Nag",
-      "changes": [
-        "17",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
