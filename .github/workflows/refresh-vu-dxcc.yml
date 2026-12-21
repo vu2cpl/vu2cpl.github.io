@@ -6,8 +6,10 @@ on:
     # the 1st. GitHub starts scheduled runs late: hours late as a rule,
     # 21 hours late on 2026-12-01. So this tries every hour from 08:15 UTC
     # on the 1st, every 4 hours on the 2nd, and once a day until the 7th.
-    # A run that finds the standings unchanged changes nothing (see the
-    # "Stop if nothing changed" step), so the extra runs are harmless.
+    # The first scheduled run that publishes ends the month: later
+    # scheduled runs stop at "Already refreshed this month?". ARRL's lists
+    # keep changing during the month, so without that every retry would
+    # move the page's date. A manual run still refreshes at any time.
     - cron: "15 8-23 1 * *"
     - cron: "15 2-22/4 2 * *"
     - cron: "15 9 3-7 * *"
@@ -38,7 +40,23 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v7
 
+      - name: Already refreshed this month?
+        id: month
+        working-directory: ${{ env.WORK_DIR }}
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          have=$(jq -r '.date_token // ""' data.json 2>/dev/null | cut -c1-6)
+          now=$(date -u +%Y%m)
+          if [ "$EVENT" = "schedule" ] && [ "$have" = "$now" ]; then
+            echo "The $now list is already published: nothing to do."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python
+        if: steps.month.outputs.done != 'true'
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
@@ -46,10 +64,12 @@ jobs:
           cache-dependency-path: ${{ env.WORK_DIR }}/requirements.txt
 
       - name: Install dependencies
+        if: steps.month.outputs.done != 'true'
         working-directory: ${{ env.WORK_DIR }}
         run: pip install -r requirements.txt
 
       - name: Snapshot previous data.json
+        if: steps.month.outputs.done != 'true'
         working-directory: ${{ env.WORK_DIR }}
         run: |
           # data.previous.json is last MONTH's list. Replace it only on the
@@ -69,6 +89,7 @@ jobs:
           fi
 
       - name: Generate VU DXCC PDF + JSON
+        if: steps.month.outputs.done != 'true'
         working-directory: ${{ env.WORK_DIR }}
         env:
           ALLOW_REGRESSION: ${{ inputs.allow_regression && '--allow-regression' || '' }}
@@ -80,6 +101,7 @@ jobs:
             --no-cache $ALLOW_REGRESSION
 
       - name: Stop if nothing changed
+        if: steps.month.outputs.done != 'true'
         working-directory: ${{ env.WORK_DIR }}
         run: |
           # Same counts as the committed list (ARRL has not published yet,
@@ -108,6 +130,7 @@ jobs:
           fi
 
       - name: Commit and push if changed
+        if: steps.month.outputs.done != 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

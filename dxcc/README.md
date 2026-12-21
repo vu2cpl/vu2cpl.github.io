@@ -73,10 +73,13 @@ re-fetch last month's lists.
 
 Why so many runs: GitHub starts scheduled workflows late, often by hours
 (the December 2026 run, scheduled for 07:45 UTC on the 1st, started at
-04:58 UTC on the 2nd). Only the first run that finds new standings
-publishes. A run that finds the same counts as the committed `data.json`
-puts the files back and commits nothing, so the page keeps its date and
-its highlights. It:
+04:58 UTC on the 2nd). The first scheduled run that publishes ends the
+month: once `data.json` carries this month's date, later scheduled runs
+stop at once. ARRL's lists keep changing during the month (two callsigns
+gained credits between 2 and 21 December 2026), so without that stop every
+retry would move the page's date. A manual dispatch still refreshes at any
+time. A run that finds the same counts as the committed `data.json` puts
+the files back and commits nothing. It:
 
 1. Copies the current `data.json` → `data.previous.json` for diff baseline,
    but only on the first refresh of a month. A later run in the same month
