@@ -3,8 +3,8 @@
 Live VU DXCC standings page with two tabs:
 
 - **LoTW** — from the [ARRL DXCC Standings](https://www.arrl.org/dxcc-standings),
-  refreshed **monthly** (1st of each month, 07:45 UTC / 13:15 IST —
-  just after ARRL publishes the new lists ~07:30 UTC).
+  refreshed **monthly** (on the 1st, from 08:15 UTC / 13:45 IST, after
+  ARRL publishes the new lists ~07:30 UTC).
 - **Clublog** — Indian callsigns (VU / AT / AU) found in the
   [Clublog Asia Top-2000 Confirmed league](https://clublog.org/league.php),
   refreshed **daily** (02:30 UTC / 08:00 IST).
@@ -65,12 +65,23 @@ callsigns, plus the previous snapshot's date, whenever a diff baseline exists.
 
 ### LoTW (monthly)
 
-`.github/workflows/refresh-vu-dxcc.yml` runs on the **1st of each month at
-07:45 UTC** (13:15 IST) and on manual dispatch. ARRL publishes the new
-standings PDFs around 07:30 UTC on the 1st, so any earlier run would
-re-fetch last month's lists. It:
+`.github/workflows/refresh-vu-dxcc.yml` is scheduled **every hour from
+08:15 UTC (13:45 IST) on the 1st of each month**, every 4 hours on the 2nd
+and once a day until the 7th, and runs on manual dispatch. ARRL publishes
+the new standings PDFs around 07:30 UTC on the 1st, so any earlier run would
+re-fetch last month's lists.
 
-1. Copies the current `data.json` → `data.previous.json` for diff baseline.
+Why so many runs: GitHub starts scheduled workflows late, often by hours
+(the December 2026 run, scheduled for 07:45 UTC on the 1st, started at
+04:58 UTC on the 2nd). Only the first run that finds new standings
+publishes. A run that finds the same counts as the committed `data.json`
+puts the files back and commits nothing, so the page keeps its date and
+its highlights. It:
+
+1. Copies the current `data.json` → `data.previous.json` for diff baseline,
+   but only on the first refresh of a month. A later run in the same month
+   keeps `data.previous.json`, so changed cells still compare with last
+   month's list.
 2. Downloads the 17 ARRL DXCC Standings PDFs (Mixed, Phone, CW, Digital,
    Satellite, each band 160–6 m, Challenge, Honor Roll). Each download
    retries up to 4× with exponential backoff on transient timeouts.

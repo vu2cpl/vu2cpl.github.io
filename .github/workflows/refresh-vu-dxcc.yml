@@ -2,10 +2,15 @@ name: Refresh VU DXCC list
 
 on:
   schedule:
-    # 1st of each month at 07:45 UTC (13:15 IST). ARRL publishes the new
-    # monthly standings PDFs around 07:30 UTC on the 1st — an earlier run
-    # just re-fetches last month's lists. 15 min margin after publication.
-    - cron: "45 7 1 * *"
+    # ARRL publishes the new monthly standings PDFs around 07:30 UTC on
+    # the 1st. GitHub starts scheduled runs late: hours late as a rule,
+    # 21 hours late on 2026-12-01. So this tries every hour from 08:15 UTC
+    # on the 1st, every 4 hours on the 2nd, and once a day until the 7th.
+    # A run that finds the standings unchanged changes nothing (see the
+    # "Stop if nothing changed" step), so the extra runs are harmless.
+    - cron: "15 8-23 1 * *"
+    - cron: "15 2-22/4 2 * *"
+    - cron: "15 9 3-7 * *"
   workflow_dispatch:
     inputs:
       allow_regression:
@@ -47,11 +52,20 @@ jobs:
       - name: Snapshot previous data.json
         working-directory: ${{ env.WORK_DIR }}
         run: |
-          if [ -f data.json ]; then
-            cp data.json data.previous.json
-            echo "Preserved previous snapshot."
-          else
+          # data.previous.json is last MONTH's list. Replace it only on the
+          # first refresh of a month; a second run in the same month keeps
+          # it, so the red "changed" cells still compare with last month.
+          if [ ! -f data.json ]; then
             echo "No prior data.json — first-run, no diff baseline."
+            exit 0
+          fi
+          have=$(python -c "import json; print(json.load(open('data.json')).get('date_token', '')[:6])")
+          now=$(date -u +%Y%m)
+          if [ "$have" = "$now" ] && [ -f data.previous.json ]; then
+            echo "data.json is already from $now: keeping data.previous.json."
+          else
+            cp data.json data.previous.json
+            echo "Preserved previous snapshot (data.json was from ${have:-unknown})."
           fi
 
       - name: Generate VU DXCC PDF + JSON
@@ -64,6 +78,34 @@ jobs:
             --json data.json \
             --previous data.previous.json \
             --no-cache $ALLOW_REGRESSION
+
+      - name: Stop if nothing changed
+        working-directory: ${{ env.WORK_DIR }}
+        run: |
+          # Same counts as the committed list (ARRL has not published yet,
+          # or this month is already done): put the three files back, so the
+          # commit step finds nothing and the page keeps its date and its
+          # highlights.
+          if ! git cat-file -e HEAD:./data.json 2>/dev/null; then
+            echo "No committed data.json to compare with."
+            exit 0
+          fi
+          git show HEAD:./data.json > /tmp/data.committed.json
+          same=$(python - <<'PY'
+          import json
+          def counts(path):
+              d = json.load(open(path))
+              return d["columns"], {r["callsign"]: [r.get(c) for c in d["columns"]] for r in d["rows"]}
+          print("yes" if counts("data.json") == counts("/tmp/data.committed.json") else "no")
+          PY
+          )
+          if [ "$same" = "yes" ]; then
+            echo "Standings unchanged: nothing to publish."
+            git checkout -- VUDXCC-latest.pdf data.json
+            git checkout -- data.previous.json 2>/dev/null || true
+          else
+            echo "Standings changed: publishing."
+          fi
 
       - name: Commit and push if changed
         run: |
