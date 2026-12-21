@@ -10,6 +10,9 @@ on:
     # scheduled runs stop at "Already refreshed this month?". ARRL's lists
     # keep changing during the month, so without that every retry would
     # move the page's date. A manual run still refreshes at any time.
+    # The run that is on time comes from the Mac mini: a launchd job there
+    # starts this workflow at 08:15 UTC on the 1st (.github/mac-trigger/).
+    # These cron lines are the fallback for when that Mac is off.
     - cron: "15 8-23 1 * *"
     - cron: "15 2-22/4 2 * *"
     - cron: "15 9 3-7 * *"

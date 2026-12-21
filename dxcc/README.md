@@ -79,7 +79,17 @@ stop at once. ARRL's lists keep changing during the month (two callsigns
 gained credits between 2 and 21 December 2026), so without that stop every
 retry would move the page's date. A manual dispatch still refreshes at any
 time. A run that finds the same counts as the committed `data.json` puts
-the files back and commits nothing. It:
+the files back and commits nothing.
+
+The run that is on time comes from outside GitHub. A launchd job on the
+shack Mac (`.github/mac-trigger/`, installed with its `install.sh`) starts
+the workflow at 08:15 UTC on the 1st with `gh workflow run`, using that
+Mac's own `gh` login, and only when the published list is not yet from the
+current month. GitHub's cron lines above are the fallback for when the Mac
+is off. `lotw-refresh-trigger.sh --check` says what it would do and starts
+nothing; its log is `~/Library/Logs/lotw-refresh-trigger.log`.
+
+The workflow:
 
 1. Copies the current `data.json` → `data.previous.json` for diff baseline,
    but only on the first refresh of a month. A later run in the same month
