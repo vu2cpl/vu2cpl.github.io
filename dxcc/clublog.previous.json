@@ -1,8 +1,8 @@
 {
   "source": "clublog",
-  "as_on": "24 Dec 2026",
-  "previous_as_on": "23 Dec 2026",
-  "generated_at": "2026-12-24T09:01:18+00:00",
+  "as_on": "25 Dec 2026",
+  "previous_as_on": "24 Dec 2026",
+  "generated_at": "2026-12-25T09:14:31+00:00",
   "columns": [
     "160",
     "80",
@@ -692,10 +692,7 @@
       "linked_count": 0,
       "is_linked": false,
       "op_name": "Sreevathsa",
-      "changes": [
-        "15",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
@@ -748,7 +745,7 @@
     },
     {
       "sno": 30,
-      "rank": 1837,
+      "rank": 1836,
       "callsign": "VU2ADV",
       "160": 0,
       "80": 0,
