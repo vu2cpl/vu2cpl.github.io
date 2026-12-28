@@ -1,8 +1,8 @@
 {
   "source": "clublog",
-  "as_on": "26 Dec 2026",
-  "previous_as_on": "25 Dec 2026",
-  "generated_at": "2026-12-26T08:50:34+00:00",
+  "as_on": "27 Dec 2026",
+  "previous_as_on": "26 Dec 2026",
+  "generated_at": "2026-12-27T09:02:51+00:00",
   "columns": [
     "160",
     "80",
@@ -127,7 +127,7 @@
       "80": 204,
       "60": 75,
       "40": 268,
-      "30": 263,
+      "30": 264,
       "20": 311,
       "17": 302,
       "15": 299,
@@ -135,12 +135,15 @@
       "10": 278,
       "6": 117,
       "total": 320,
-      "slots": 2503,
+      "slots": 2504,
       "years": "33 yrs",
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Manoj Ramawarrier",
-      "changes": [],
+      "changes": [
+        "30",
+        "slots"
+      ],
       "is_new": false
     },
     {
@@ -361,26 +364,30 @@
     },
     {
       "sno": 14,
-      "rank": 631,
+      "rank": 626,
       "callsign": "VU2OY",
       "160": 18,
       "80": 29,
       "60": 0,
       "40": 212,
       "30": 39,
-      "20": 222,
+      "20": 223,
       "17": 203,
       "15": 195,
       "12": 164,
       "10": 171,
       "6": 32,
-      "total": 272,
-      "slots": 1285,
+      "total": 273,
+      "slots": 1286,
       "years": "14 yrs",
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Ranjth Unnikrishnan",
-      "changes": [],
+      "changes": [
+        "20",
+        "total",
+        "slots"
+      ],
       "is_new": false
     },
     {
@@ -433,7 +440,7 @@
     },
     {
       "sno": 17,
-      "rank": 696,
+      "rank": 695,
       "callsign": "VU3RGB",
       "160": 0,
       "80": 74,
@@ -457,7 +464,7 @@
     },
     {
       "sno": 18,
-      "rank": 1045,
+      "rank": 1044,
       "callsign": "VU2TUM",
       "160": 0,
       "80": 2,
@@ -481,7 +488,7 @@
     },
     {
       "sno": 19,
-      "rank": 1055,
+      "rank": 1054,
       "callsign": "VU3CAU",
       "160": 1,
       "80": 47,
@@ -505,7 +512,7 @@
     },
     {
       "sno": 20,
-      "rank": 1096,
+      "rank": 1095,
       "callsign": "VU3WUA",
       "160": 0,
       "80": 0,
@@ -529,7 +536,7 @@
     },
     {
       "sno": 21,
-      "rank": 1128,
+      "rank": 1127,
       "callsign": "VU2JAW",
       "160": 0,
       "80": 0,
@@ -553,7 +560,7 @@
     },
     {
       "sno": 22,
-      "rank": 1141,
+      "rank": 1140,
       "callsign": "VU2KPH",
       "160": 0,
       "80": 0,
@@ -577,7 +584,7 @@
     },
     {
       "sno": 23,
-      "rank": 1180,
+      "rank": 1179,
       "callsign": "VU25EE",
       "160": 0,
       "80": 0,
@@ -601,7 +608,7 @@
     },
     {
       "sno": 24,
-      "rank": 1187,
+      "rank": 1186,
       "callsign": "VU2EEI",
       "160": 0,
       "80": 4,
@@ -625,7 +632,7 @@
     },
     {
       "sno": 25,
-      "rank": 1217,
+      "rank": 1216,
       "callsign": "VU2ORO",
       "160": 0,
       "80": 1,
@@ -692,13 +699,7 @@
       "linked_count": 0,
       "is_linked": false,
       "op_name": "Sreevathsa",
-      "changes": [
-        "17",
-        "15",
-        "12",
-        "total",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
