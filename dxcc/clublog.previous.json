@@ -1,8 +1,8 @@
 {
   "source": "clublog",
-  "as_on": "29 Dec 2026",
-  "previous_as_on": "28 Dec 2026",
-  "generated_at": "2026-12-29T09:46:30+00:00",
+  "as_on": "30 Dec 2026",
+  "previous_as_on": "29 Dec 2026",
+  "generated_at": "2026-12-30T09:37:57+00:00",
   "columns": [
     "160",
     "80",
@@ -284,15 +284,12 @@
       "linked_count": 4,
       "is_linked": true,
       "op_name": "Lakshman Bijanki",
-      "changes": [
-        "40",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
       "sno": 11,
-      "rank": 458,
+      "rank": 457,
       "callsign": "VU2DED",
       "160": 1,
       "80": 124,
@@ -316,7 +313,7 @@
     },
     {
       "sno": 12,
-      "rank": 468,
+      "rank": 467,
       "callsign": "VU2MSA",
       "160": 1,
       "80": 131,
@@ -340,7 +337,7 @@
     },
     {
       "sno": 13,
-      "rank": 580,
+      "rank": 578,
       "callsign": "VU2MB",
       "160": 58,
       "80": 131,
@@ -364,7 +361,7 @@
     },
     {
       "sno": 14,
-      "rank": 626,
+      "rank": 624,
       "callsign": "VU2OY",
       "160": 18,
       "80": 29,
@@ -388,7 +385,7 @@
     },
     {
       "sno": 15,
-      "rank": 659,
+      "rank": 657,
       "callsign": "VU22DX",
       "160": 13,
       "80": 1,
@@ -412,7 +409,7 @@
     },
     {
       "sno": 16,
-      "rank": 685,
+      "rank": 683,
       "callsign": "VU2TMP",
       "160": 2,
       "80": 54,
@@ -436,7 +433,7 @@
     },
     {
       "sno": 17,
-      "rank": 695,
+      "rank": 693,
       "callsign": "VU3RGB",
       "160": 0,
       "80": 74,
@@ -460,7 +457,7 @@
     },
     {
       "sno": 18,
-      "rank": 1045,
+      "rank": 1043,
       "callsign": "VU2TUM",
       "160": 0,
       "80": 2,
@@ -484,7 +481,7 @@
     },
     {
       "sno": 19,
-      "rank": 1055,
+      "rank": 1053,
       "callsign": "VU3CAU",
       "160": 1,
       "80": 47,
@@ -508,7 +505,7 @@
     },
     {
       "sno": 20,
-      "rank": 1096,
+      "rank": 1094,
       "callsign": "VU3WUA",
       "160": 0,
       "80": 0,
@@ -532,7 +529,7 @@
     },
     {
       "sno": 21,
-      "rank": 1127,
+      "rank": 1125,
       "callsign": "VU2JAW",
       "160": 0,
       "80": 0,
@@ -556,7 +553,7 @@
     },
     {
       "sno": 22,
-      "rank": 1140,
+      "rank": 1138,
       "callsign": "VU2KPH",
       "160": 0,
       "80": 0,
@@ -580,7 +577,7 @@
     },
     {
       "sno": 23,
-      "rank": 1182,
+      "rank": 1180,
       "callsign": "VU25EE",
       "160": 0,
       "80": 0,
@@ -604,7 +601,7 @@
     },
     {
       "sno": 24,
-      "rank": 1189,
+      "rank": 1187,
       "callsign": "VU2EEI",
       "160": 0,
       "80": 4,
@@ -628,7 +625,7 @@
     },
     {
       "sno": 25,
-      "rank": 1218,
+      "rank": 1216,
       "callsign": "VU2ORO",
       "160": 0,
       "80": 1,
@@ -676,7 +673,7 @@
     },
     {
       "sno": 27,
-      "rank": 1474,
+      "rank": 1475,
       "callsign": "VU3SPD",
       "160": 0,
       "80": 3,
@@ -707,22 +704,20 @@
       "60": 0,
       "40": 3,
       "30": 1,
-      "20": 77,
+      "20": 78,
       "17": 26,
       "15": 85,
       "12": 33,
       "10": 107,
       "6": 0,
       "total": 134,
-      "slots": 332,
+      "slots": 333,
       "years": "1 yrs",
       "linked_count": 1,
       "is_linked": true,
       "op_name": "Manojit Nag",
       "changes": [
         "20",
-        "10",
-        "total",
         "slots"
       ],
       "is_new": false
@@ -748,11 +743,7 @@
       "linked_count": 0,
       "is_linked": false,
       "op_name": "Abie Alexander",
-      "changes": [
-        "10",
-        "total",
-        "slots"
-      ],
+      "changes": [],
       "is_new": false
     },
     {
