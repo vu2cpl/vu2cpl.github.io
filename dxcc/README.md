@@ -11,8 +11,8 @@ Live VU DXCC standings page with three tabs:
 - **More awards** — other awards held by Indian callsigns, each as its own
   small table on one tab: **VUCC** (ARRL, grids per band), **CQ WAZ**
   (5 Band, and the 160 m / 6 m / Satellite / EME lists when an Indian call
-  is in them) and **IOTA**. Added 02-01-2027; refreshed by hand for now
-  (`python awards.py`).
+  is in them) and **IOTA**. Added 02-01-2027; refreshed **monthly**
+  (the 5th, 04:15 UTC).
 
 Live at **[vu2cpl.com/dxcc/](https://vu2cpl.com/dxcc/)**.
 
@@ -31,6 +31,7 @@ Live at **[vu2cpl.com/dxcc/](https://vu2cpl.com/dxcc/)**.
 | `clublog.py` | Clublog generator — scrapes Clublog league via HTTP POST |
 | `awards.py` | More-awards generator — reads the ARRL VUCC PDFs, the CQ WAZ listing PDFs and the IOTA listing PDFs |
 | `awards.json` | Generated — the More awards tab: a list of `sections`, each with its own `columns` and `rows` |
+| `awards.previous.json` | Generated — last month's awards list, for the red "changed" cells (appears with the first monthly run) |
 | `requirements.txt` | Python dependencies (`pdfplumber`, `reportlab`) |
 
 ## Cell highlighting
@@ -139,7 +140,29 @@ collide on the same push.
 To force a refresh before the 1st: **Actions → Refresh VU DXCC list →
 Run workflow**.
 
-### More awards (by hand for now)
+### More awards (monthly)
+
+`.github/workflows/refresh-awards.yml` runs on the **5th of each month at
+04:15 UTC**, with retries on the 6th to the 10th. The 5th and not the 1st,
+because the CQ WAZ listings are updated by hand early in the month and the
+1st belongs to the LoTW refresh. GitHub starts scheduled runs hours late,
+which does not matter here.
+
+1. **Already refreshed this month?** A scheduled run stops if
+   `awards.json` is already from the current month, so the retries do
+   nothing once one run has published. A manual run always refreshes.
+2. Copies `awards.json` to `awards.previous.json`, on the first refresh of
+   a month only.
+3. Runs `awards.py --previous awards.previous.json`.
+4. Commits `awards.json` and `awards.previous.json`.
+
+It is a workflow of its own, so a source site that is down cannot stop the
+LoTW or Clublog refresh. If a list cannot be read the run fails, the page
+keeps last month's list, and the next day's run tries again.
+
+To refresh by hand: **Actions → Refresh VU awards list → Run workflow**.
+Tick `allow_regression` only when a source list really dropped a count or
+a callsign.
 
 `awards.py` writes `awards.json`. It reads three public sources and keeps
 only Indian callsigns (VU, AT, AU, 8T–8Y):

@@ -1,0 +1,125 @@
+name: Refresh VU awards list
+
+on:
+  schedule:
+    # Once a month, for the "More awards" tab (VUCC, CQ WAZ, IOTA).
+    # The 5th, not the 1st: the CQ WAZ listings are updated by hand early
+    # in the month, and the 1st belongs to the LoTW refresh.
+    # The 6th to the 10th are retries. GitHub starts scheduled runs late
+    # and sometimes skips one, and a run fails if one of the three source
+    # sites is down. The first scheduled run that publishes ends the month:
+    # later ones stop at "Already refreshed this month?". A manual run
+    # still refreshes at any time.
+    - cron: "15 4 5 * *"
+    - cron: "15 4 6-10 * *"
+  workflow_dispatch:
+    inputs:
+      allow_regression:
+        description: "Pass --allow-regression to awards.py (publish even if a count went down or a callsign left a VUCC or WAZ list). Only when the source list really changed."
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Don't run at the same time as the LoTW or Clublog refresh (same repo target).
+concurrency:
+  group: dxcc-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      WORK_DIR: dxcc
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+
+      - name: Already refreshed this month?
+        id: month
+        working-directory: ${{ env.WORK_DIR }}
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          have=$(jq -r '.date_token // ""' awards.json 2>/dev/null | cut -c1-6)
+          now=$(date -u +%Y%m)
+          if [ "$EVENT" = "schedule" ] && [ "$have" = "$now" ]; then
+            echo "The $now awards list is already published: nothing to do."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.month.outputs.done != 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ${{ env.WORK_DIR }}/requirements.txt
+
+      - name: Install dependencies
+        if: steps.month.outputs.done != 'true'
+        working-directory: ${{ env.WORK_DIR }}
+        run: pip install -r requirements.txt
+
+      - name: Snapshot previous awards.json
+        if: steps.month.outputs.done != 'true'
+        working-directory: ${{ env.WORK_DIR }}
+        run: |
+          # awards.previous.json is last MONTH's list. Replace it only on
+          # the first refresh of a month; a second run in the same month
+          # keeps it, so the red "changed" cells still compare with last
+          # month.
+          if [ ! -f awards.json ]; then
+            echo "No prior awards.json: first run, nothing to compare with."
+            exit 0
+          fi
+          have=$(python -c "import json; print(json.load(open('awards.json')).get('date_token', '')[:6])")
+          now=$(date -u +%Y%m)
+          if [ "$have" = "$now" ]; then
+            echo "awards.json is already from $now: keeping awards.previous.json as it is."
+          else
+            cp awards.json awards.previous.json
+            echo "Preserved previous snapshot (awards.json was from ${have:-unknown})."
+          fi
+
+      - name: Read the award lists and write awards.json
+        if: steps.month.outputs.done != 'true'
+        working-directory: ${{ env.WORK_DIR }}
+        env:
+          ALLOW_REGRESSION: ${{ inputs.allow_regression && '--allow-regression' || '' }}
+        run: |
+          # A list that cannot be read, or a count that went down, stops
+          # here with nothing written. The page then keeps last month's
+          # list and the next day's scheduled run tries again.
+          python awards.py \
+            --json awards.json \
+            --previous awards.previous.json $ALLOW_REGRESSION
+
+      - name: Commit and push if changed
+        if: steps.month.outputs.done != 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${WORK_DIR}/awards.json"
+          if [ -f "${WORK_DIR}/awards.previous.json" ]; then
+            git add "${WORK_DIR}/awards.previous.json"
+          fi
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Refresh VU awards list ($(date -u +%Y-%m-%d))"
+
+            # Rebase onto origin in case another refresh job committed first.
+            for i in 1 2 3; do
+              if git push origin HEAD; then
+                echo "Pushed."
+                break
+              fi
+              echo "Push rejected, rebasing and retrying…"
+              git pull --rebase origin HEAD
+            done
+          fi
