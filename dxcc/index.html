@@ -280,6 +280,42 @@
   .swatch.changed { background: var(--changed-bg); }
   .swatch.new     { background: var(--new-bg); }
   .swatch.max     { background: var(--max-bg); }
+  .btn.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: default;
+  }
+  .award-section { margin: 0 0 26px; }
+  .award-section h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .section-about {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 90ch;
+  }
+  .section-meta {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .section-meta a { color: var(--accent); }
+  .section-meta strong { color: var(--text); }
+  .section-table { max-height: none; display: inline-block; max-width: 100%; }
+  .section-table table { width: auto; min-width: 340px; }
+  .section-table td.text { text-align: left; white-space: normal; }
+  .section-empty, .section-note {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    display: inline-block;
+  }
   footer {
     padding: 14px 20px;
     color: var(--muted);
@@ -305,7 +341,7 @@
 </header>
 
 <div class="tabs-wrap">
-  <span class="tabs-label">Choose data source — switch between two views:</span>
+  <span class="tabs-label">Choose a list:</span>
   <div class="tabs" role="tablist">
     <button class="tab active" id="tab-lotw"    data-source="lotw"
             role="tab" aria-selected="true"  aria-controls="tab-panel">
@@ -316,6 +352,11 @@
             role="tab" aria-selected="false" aria-controls="tab-panel">
       <span class="tab-dot" aria-hidden="true"></span>
       Clublog <span class="tab-subtitle">· Asia Top-2000 · daily</span>
+    </button>
+    <button class="tab" id="tab-awards" data-source="awards"
+            role="tab" aria-selected="false" aria-controls="tab-panel">
+      <span class="tab-dot" aria-hidden="true"></span>
+      More awards <span class="tab-subtitle">· VUCC · WAZ · IOTA</span>
     </button>
   </div>
 </div>
@@ -330,11 +371,15 @@
       <tbody id="tbody"></tbody>
     </table>
   </div>
+  <div id="sections" hidden></div>
 </main>
 
 <footer>
   LoTW tab: <a href="https://www.arrl.org/dxcc-standings" target="_blank" rel="noopener">ARRL DXCC Standings</a> (refreshed monthly).
   Clublog tab: <a href="https://clublog.org/league.php" target="_blank" rel="noopener">Clublog DXCC League</a> — Asia, Confirmed (refreshed daily).
+  More awards tab: <a href="https://www.arrl.org/vucc-standings" target="_blank" rel="noopener">ARRL VUCC Standings</a>,
+  the <a href="https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html" target="_blank" rel="noopener">CQ WAZ standings</a> kept by Jose N4BAA, CQ WAZ Manager,
+  and the <a href="https://www.iota-world.org/islands-on-the-air/performance-listings.html" target="_blank" rel="noopener">IOTA performance listings</a>.
   Click any callsign to view its <a href="https://www.qrz.com/" target="_blank" rel="noopener">QRZ.com</a> profile.
   <br>
   Table layout adapted from the original VU DXCC list template by <strong>VU2DCC</strong>.
@@ -353,6 +398,10 @@
   const theadRow = document.getElementById("thead-row");
   const tbody = document.getElementById("tbody");
   const searchInput = document.getElementById("search");
+  const sectionsEl = document.getElementById("sections");
+  const pdfBtn = document.getElementById("download-pdf");
+  let sections = null;        // "More awards" tab: list of small tables
+  const sectionSort = {};     // section key -> { key, dir }
 
   let columns = [];           // full column list (FIXED_COLS + data columns)
   let dataColumns = [];       // data columns only
@@ -487,6 +536,159 @@
     legendEl.hidden = false;
   }
 
+  // ---- "More awards" tab: several short lists, one small table each ----
+  function renderSections() {
+    const q = filterText.trim().toUpperCase();
+    sectionsEl.innerHTML = "";
+    const calls = new Set();
+    let nChanges = 0, nNew = 0, shown = 0;
+
+    for (const sec of sections.list) {
+      const all = sec.rows || [];
+      all.forEach(r => { calls.add(r.callsign); nChanges += (r.changes || []).length; if (r.is_new) nNew++; });
+      if (!all.length && sec.hide_when_empty) continue;
+      let view = q ? all.filter(r => (r.callsign || "").toUpperCase().includes(q)) : all;
+      if (q && !view.length) continue;
+      shown += view.length;
+
+      const box = document.createElement("section");
+      box.className = "award-section";
+      const h = document.createElement("h2");
+      h.textContent = sec.title;
+      box.appendChild(h);
+      if (sec.about) {
+        const p = document.createElement("p");
+        p.className = "section-about";
+        p.textContent = sec.about;
+        box.appendChild(p);
+      }
+      const m = document.createElement("div");
+      m.className = "section-meta";
+      const a = document.createElement("a");
+      a.href = sec.source_url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = sec.source_label;
+      m.append("Source: ", a);
+      if (sec.as_on) {
+        const st = document.createElement("strong");
+        st.textContent = sec.as_on;
+        m.append(" · As on: ", st);
+      }
+      box.appendChild(m);
+
+      if (!all.length) {
+        const e = document.createElement("div");
+        e.className = "section-empty";
+        e.textContent = sec.empty_message || "No Indian callsign in this list.";
+        box.appendChild(e);
+        sectionsEl.appendChild(box);
+        continue;
+      }
+
+      const cols = [...FIXED_COLS, ...sec.columns];
+      const sort = sectionSort[sec.key] || (sectionSort[sec.key] = { key: "sno", dir: "asc" });
+      const sortCol = cols.find(c => c.key === sort.key) || cols[0];
+      view = [...view].sort((x, y) => {
+        const av = x[sort.key], bv = y[sort.key];
+        if (sortCol.type === "num") {
+          const an = (av == null || av === "") ? -Infinity : Number(av);
+          const bn = (bv == null || bv === "") ? -Infinity : Number(bv);
+          return sort.dir === "asc" ? an - bn : bn - an;
+        }
+        const as = (av ?? "").toString(), bs = (bv ?? "").toString();
+        return sort.dir === "asc" ? as.localeCompare(bs) : bs.localeCompare(as);
+      });
+
+      const max = {};
+      if (all.length > 1) {
+        for (const c of sec.columns) {
+          if (c.type !== "num" || c.plain) continue;
+          const vals = all.map(r => r[c.key]).filter(v => v != null && v !== "");
+          if (vals.length) max[c.key] = Math.max(...vals.map(Number));
+        }
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap section-table";
+      const table = document.createElement("table");
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      for (const c of cols) {
+        const th = document.createElement("th");
+        th.textContent = c.label;
+        th.title = `Click to sort by ${c.label}`;
+        if (c.key === sort.key) th.classList.add(sort.dir === "asc" ? "sorted-asc" : "sorted-desc");
+        th.addEventListener("click", () => {
+          if (sort.key === c.key) sort.dir = sort.dir === "asc" ? "desc" : "asc";
+          else { sort.key = c.key; sort.dir = (c.type === "num" && c.key !== "sno") ? "desc" : "asc"; }
+          renderSections();
+        });
+        hr.appendChild(th);
+      }
+      thead.appendChild(hr);
+      table.appendChild(thead);
+      const tb = document.createElement("tbody");
+      for (const r of view) {
+        const tr = document.createElement("tr");
+        const changed = new Set(r.changes || []);
+        for (const c of cols) {
+          const td = document.createElement("td");
+          const v = r[c.key];
+          if (c.key === "callsign") {
+            td.classList.add("callsign");
+            if (r.is_new) td.classList.add("is-new");
+            const l = document.createElement("a");
+            l.href = `https://www.qrz.com/db/${encodeURIComponent(v)}`;
+            l.target = "_blank"; l.rel = "noopener";
+            l.title = `View ${v} on QRZ.com`;
+            l.textContent = v;
+            td.appendChild(l);
+          } else if (v == null || v === "") {
+            td.classList.add("empty");
+          } else {
+            td.textContent = v;
+            if (c.type === "str" && c.key !== "date") td.classList.add("text");
+            if (max[c.key] != null && Number(v) === max[c.key]) td.classList.add("col-max");
+            if (changed.has(c.key)) td.classList.add("changed");
+          }
+          tr.appendChild(td);
+        }
+        tb.appendChild(tr);
+      }
+      table.appendChild(tb);
+      wrap.appendChild(table);
+      box.appendChild(wrap);
+      sectionsEl.appendChild(box);
+    }
+
+    if (sections.notPublished && !q) {
+      const n = document.createElement("div");
+      n.className = "section-note";
+      n.textContent = sections.notPublished;
+      sectionsEl.appendChild(n);
+    }
+
+    const bits = [];
+    if (window._generatedAt) bits.push(`<span><strong>Refreshed:</strong> ${window._generatedAt}</span>`);
+    bits.push(`<span><strong>Callsigns:</strong> ${calls.size}</span>`);
+    if (q) bits.push(`<span><strong>Showing:</strong> ${shown} row${shown === 1 ? "" : "s"}</span>`);
+    metaEl.innerHTML = bits.join("");
+
+    const legendBits = [
+      `<span class="legend-item"><span class="swatch max"></span>`
+      + `<span><strong>Green</strong> <span class="legend-label">— leader in each column</span></span></span>`,
+    ];
+    if (window._previousAsOn) {
+      legendBits.push(
+        `<span class="legend-item"><span class="swatch changed"></span>`
+        + `<span><strong>Red</strong> <span class="legend-label">— changes from last list`
+        + ` (${nChanges} cell${nChanges === 1 ? "" : "s"}${nNew ? `, ${nNew} new` : ""}`
+        + `, vs ${window._previousAsOn})</span></span></span>`
+      );
+    }
+    legendEl.innerHTML = legendBits.join("");
+    legendEl.hidden = false;
+  }
+
   const SOURCES = {
     lotw: {
       json: "data.json",
@@ -502,6 +704,14 @@
       subtitle: "Clublog Asia Top-2000 Confirmed · daily refresh · stats are linked-call combined totals · Indian prefixes (VU / AT / AU)",
       emptyMessage: "Could not load Clublog data (clublog.json).",
     },
+    awards: {
+      json: "awards.json",
+      pdf:  null,
+      multi: true,
+      label: "More awards",
+      subtitle: "VUCC, CQ WAZ and IOTA held by Indian callsigns · from the public award lists",
+      emptyMessage: "Could not load the awards data (awards.json).",
+    },
   };
 
   let currentSource = "lotw";
@@ -510,14 +720,46 @@
     const src = SOURCES[sourceKey] || SOURCES.lotw;
     currentSource = sourceKey;
     document.getElementById("page-subtitle").textContent = src.subtitle;
-    document.getElementById("download-pdf").href = src.pdf;
+    // The PDF button keeps its place on every tab; greyed where there is no PDF.
+    if (src.pdf) {
+      pdfBtn.href = src.pdf;
+      pdfBtn.classList.remove("disabled");
+      pdfBtn.removeAttribute("aria-disabled");
+      pdfBtn.removeAttribute("tabindex");
+      pdfBtn.title = "";
+    } else {
+      pdfBtn.removeAttribute("href");
+      pdfBtn.classList.add("disabled");
+      pdfBtn.setAttribute("aria-disabled", "true");
+      pdfBtn.setAttribute("tabindex", "-1");
+      pdfBtn.title = "No PDF for this tab";
+    }
     tableWrap.hidden = true;
+    sectionsEl.hidden = true;
+    sections = null;
     legendEl.hidden = true;
     setStatus(`Loading ${src.label} data…`);
     try {
       const resp = await fetch(`./${src.json}?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
+      if (sourceKey !== currentSource) return;   // another tab was chosen meanwhile
+
+      if (src.multi) {
+        rows = [];
+        sections = { list: data.sections || [], notPublished: data.not_published || "" };
+        window._asOn = data.as_on;
+        window._previousAsOn = data.previous_as_on || null;
+        window._generatedAt = null;
+        if (data.generated_at) {
+          const d = new Date(data.generated_at);
+          if (!isNaN(d)) window._generatedAt = d.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+        }
+        setStatus("");
+        sectionsEl.hidden = false;
+        renderSections();
+        return;
+      }
 
       rows = data.rows;
       dataColumns = (data.columns || []).map((key, i) => ({
@@ -573,7 +815,8 @@
 
   searchInput.addEventListener("input", e => {
     filterText = e.target.value;
-    if (rows.length) render();
+    if (sections) renderSections();
+    else if (rows.length) render();
   });
 
   // Pick initial tab: URL hash > localStorage > lotw default

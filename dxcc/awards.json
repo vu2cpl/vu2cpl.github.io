@@ -1,0 +1,309 @@
+{
+  "as_on": "02 Jan 2027",
+  "previous_as_on": null,
+  "date_token": "20270102",
+  "generated_at": "2027-01-02T14:46:53+00:00",
+  "not_published": "ARRL publishes no list of WAS, 5BWAS or Triple Play holders, so those awards cannot be shown here.",
+  "sections": [
+    {
+      "key": "vucc",
+      "title": "VUCC: VHF/UHF Century Club",
+      "about": "Grid squares confirmed on each band, from the ARRL VUCC standings. A band with no Indian callsign is not shown.",
+      "source_label": "ARRL VUCC Standings",
+      "source_url": "https://www.arrl.org/vucc-standings",
+      "as_on": "02 Jan 2027",
+      "columns": [
+        {
+          "key": "6M",
+          "label": "6 m",
+          "type": "num"
+        },
+        {
+          "key": "SAT",
+          "label": "Satellite",
+          "type": "num"
+        }
+      ],
+      "rows": [
+        {
+          "callsign": "VU2LBW",
+          "6M": 165,
+          "SAT": 1271,
+          "is_new": false,
+          "changes": [],
+          "sno": 1
+        },
+        {
+          "callsign": "VU2CPL",
+          "6M": 200,
+          "SAT": null,
+          "is_new": false,
+          "changes": [],
+          "sno": 2
+        },
+        {
+          "callsign": "VU2RM",
+          "6M": 103,
+          "SAT": 179,
+          "is_new": false,
+          "changes": [],
+          "sno": 3
+        },
+        {
+          "callsign": "VU2YQ",
+          "6M": null,
+          "SAT": 125,
+          "is_new": false,
+          "changes": [],
+          "sno": 4
+        },
+        {
+          "callsign": "VU2PTT",
+          "6M": 100,
+          "SAT": null,
+          "is_new": false,
+          "changes": [],
+          "sno": 5
+        }
+      ],
+      "empty_message": "No Indian callsign is in the ARRL VUCC standings."
+    },
+    {
+      "key": "waz_5band",
+      "title": "CQ WAZ: 5 Band",
+      "about": "Zones confirmed on 80, 40, 20, 15 and 10 m, out of 200. The award is issued at 150 zones.",
+      "source_label": "CQ WAZ standings (Jose N4BAA, CQ WAZ Manager)",
+      "source_url": "https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html",
+      "as_on": "December 2026",
+      "columns": [
+        {
+          "key": "zones",
+          "label": "Zones (of 200)",
+          "type": "num"
+        },
+        {
+          "key": "award_no",
+          "label": "Award no.",
+          "type": "num",
+          "plain": true
+        },
+        {
+          "key": "date",
+          "label": "Award date",
+          "type": "str"
+        }
+      ],
+      "rows": [
+        {
+          "callsign": "VU2NKS",
+          "award_no": 1993,
+          "date": "23-04-2018",
+          "zones": 198,
+          "is_new": false,
+          "changes": [],
+          "sno": 1
+        },
+        {
+          "callsign": "VU2PTT",
+          "award_no": 1965,
+          "date": "09-02-2018",
+          "zones": 183,
+          "is_new": false,
+          "changes": [],
+          "sno": 2
+        },
+        {
+          "callsign": "VU2LBW",
+          "award_no": 1966,
+          "date": "13-02-2018",
+          "zones": 178,
+          "is_new": false,
+          "changes": [],
+          "sno": 3
+        }
+      ],
+      "hide_when_empty": true
+    },
+    {
+      "key": "waz_160m",
+      "title": "CQ WAZ: 160 m",
+      "about": "Zones confirmed out of 40, and the zones still needed.",
+      "source_label": "CQ WAZ standings (Jose N4BAA, CQ WAZ Manager)",
+      "source_url": "https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html",
+      "as_on": "December 2026",
+      "columns": [
+        {
+          "key": "zones",
+          "label": "Zones (of 40)",
+          "type": "num"
+        },
+        {
+          "key": "award_no",
+          "label": "Award no.",
+          "type": "num",
+          "plain": true
+        },
+        {
+          "key": "date",
+          "label": "Award date",
+          "type": "str"
+        },
+        {
+          "key": "needed",
+          "label": "Zones needed",
+          "type": "str"
+        }
+      ],
+      "rows": [],
+      "hide_when_empty": true
+    },
+    {
+      "key": "waz_6m",
+      "title": "CQ WAZ: 6 m",
+      "about": "Zones confirmed out of 40, and the zones still needed.",
+      "source_label": "CQ WAZ standings (Jose N4BAA, CQ WAZ Manager)",
+      "source_url": "https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html",
+      "as_on": "December 2026",
+      "columns": [
+        {
+          "key": "zones",
+          "label": "Zones (of 40)",
+          "type": "num"
+        },
+        {
+          "key": "award_no",
+          "label": "Award no.",
+          "type": "num",
+          "plain": true
+        },
+        {
+          "key": "date",
+          "label": "Award date",
+          "type": "str"
+        },
+        {
+          "key": "needed",
+          "label": "Zones needed",
+          "type": "str"
+        }
+      ],
+      "rows": [],
+      "hide_when_empty": true
+    },
+    {
+      "key": "waz_sat",
+      "title": "CQ WAZ: Satellite",
+      "about": "Zones confirmed out of 40, and the zones still needed.",
+      "source_label": "CQ WAZ standings (Jose N4BAA, CQ WAZ Manager)",
+      "source_url": "https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html",
+      "as_on": "December 2026",
+      "columns": [
+        {
+          "key": "zones",
+          "label": "Zones (of 40)",
+          "type": "num"
+        },
+        {
+          "key": "award_no",
+          "label": "Award no.",
+          "type": "num",
+          "plain": true
+        },
+        {
+          "key": "date",
+          "label": "Award date",
+          "type": "str"
+        },
+        {
+          "key": "needed",
+          "label": "Zones needed",
+          "type": "str"
+        }
+      ],
+      "rows": [
+        {
+          "callsign": "VU2LBW",
+          "award_no": 36,
+          "date": "08-06-2022",
+          "zones": 32,
+          "needed": "1, 2, 6, 7, 8, 10, 12, 31",
+          "is_new": false,
+          "changes": [],
+          "sno": 1
+        },
+        {
+          "callsign": "VU2YQ",
+          "award_no": 122,
+          "date": "14-05-2024",
+          "zones": 26,
+          "needed": "2, 6, 7, 8, 9, 10, 12, 13, 26, 31, 32, 34, 37, 39",
+          "is_new": false,
+          "changes": [],
+          "sno": 2
+        }
+      ],
+      "hide_when_empty": true
+    },
+    {
+      "key": "waz_eme",
+      "title": "CQ WAZ: EME",
+      "about": "Zones confirmed out of 40, and the zones still needed.",
+      "source_label": "CQ WAZ standings (Jose N4BAA, CQ WAZ Manager)",
+      "source_url": "https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html",
+      "as_on": "December 2026",
+      "columns": [
+        {
+          "key": "zones",
+          "label": "Zones (of 40)",
+          "type": "num"
+        },
+        {
+          "key": "award_no",
+          "label": "Award no.",
+          "type": "num",
+          "plain": true
+        },
+        {
+          "key": "date",
+          "label": "Award date",
+          "type": "str"
+        },
+        {
+          "key": "needed",
+          "label": "Zones needed",
+          "type": "str"
+        }
+      ],
+      "rows": [],
+      "hide_when_empty": true
+    },
+    {
+      "key": "iota",
+      "title": "IOTA: Islands on the Air",
+      "about": "IOTA groups credited, from the 2026 IOTA performance listings. A station is listed from 100 groups, if the score was updated in the last five years and the holder agreed to publish it.",
+      "source_label": "IOTA Performance Listings 2026",
+      "source_url": "https://www.iota-world.org/islands-on-the-air/performance-listings.html",
+      "as_on": "2026",
+      "columns": [
+        {
+          "key": "groups",
+          "label": "Groups",
+          "type": "num"
+        },
+        {
+          "key": "listing",
+          "label": "Listing",
+          "type": "str"
+        },
+        {
+          "key": "position",
+          "label": "Position",
+          "type": "num",
+          "plain": true
+        }
+      ],
+      "rows": [],
+      "empty_message": "No Indian callsign is in the 2026 IOTA listings."
+    }
+  ]
+}

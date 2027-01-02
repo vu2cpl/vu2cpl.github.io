@@ -1,6 +1,6 @@
 # VU DXCC Credits
 
-Live VU DXCC standings page with two tabs:
+Live VU DXCC standings page with three tabs:
 
 - **LoTW** — from the [ARRL DXCC Standings](https://www.arrl.org/dxcc-standings),
   refreshed **monthly** (on the 1st, from 08:15 UTC / 13:45 IST, after
@@ -8,6 +8,11 @@ Live VU DXCC standings page with two tabs:
 - **Clublog** — Indian callsigns (VU / AT / AU) found in the
   [Clublog Asia Top-2000 Confirmed league](https://clublog.org/league.php),
   refreshed **daily** (02:30 UTC / 08:00 IST).
+- **More awards** — other awards held by Indian callsigns, each as its own
+  small table on one tab: **VUCC** (ARRL, grids per band), **CQ WAZ**
+  (5 Band, and the 160 m / 6 m / Satellite / EME lists when an Indian call
+  is in them) and **IOTA**. Added 02-01-2027; refreshed by hand for now
+  (`python awards.py`).
 
 Live at **[vu2cpl.com/dxcc/](https://vu2cpl.com/dxcc/)**.
 
@@ -24,6 +29,8 @@ Live at **[vu2cpl.com/dxcc/](https://vu2cpl.com/dxcc/)**.
 | `VUDXCC-clublog-latest.pdf` | Generated — printable Clublog PDF |
 | `vudxcc.py` | LoTW generator — parses ARRL PDFs via `pdfplumber` |
 | `clublog.py` | Clublog generator — scrapes Clublog league via HTTP POST |
+| `awards.py` | More-awards generator — reads the ARRL VUCC PDFs, the CQ WAZ listing PDFs and the IOTA listing PDFs |
+| `awards.json` | Generated — the More awards tab: a list of `sections`, each with its own `columns` and `rows` |
 | `requirements.txt` | Python dependencies (`pdfplumber`, `reportlab`) |
 
 ## Cell highlighting
@@ -132,6 +139,31 @@ collide on the same push.
 To force a refresh before the 1st: **Actions → Refresh VU DXCC list →
 Run workflow**.
 
+### More awards (by hand for now)
+
+`awards.py` writes `awards.json`. It reads three public sources and keeps
+only Indian callsigns (VU, AT, AU, 8T–8Y):
+
+| Award | Source | What is shown |
+| --- | --- | --- |
+| VUCC | [ARRL VUCC Standings](https://www.arrl.org/vucc-standings), 18 band PDFs in the same layout as the DXCC ones | Grids per band; a band with no Indian call gets no column |
+| CQ WAZ | [CQ WAZ standings](https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html), PDFs kept by Jose N4BAA, CQ WAZ Manager, updated monthly | 5 Band (zones of 200), and 160 m / 6 m / Satellite / EME (zones of 40, zones needed); a list with no Indian call is hidden |
+| IOTA | [IOTA performance listings](https://www.iota-world.org/islands-on-the-air/performance-listings.html), yearly PDFs (Honour Roll, Annual, VHF/UHF, Club) | Groups credited. The 2026 listings hold no Indian callsign, so the section says so |
+
+Not possible: ARRL **WAS**, **5BWAS** and **Triple Play**. ARRL publishes
+no list of holders (checked 02-01-2027), so there is nothing to read. The
+tab says this in one line.
+
+A list that cannot be read stops the run (nothing is written). With
+`--previous awards.json` the changed cells are marked, and a count that
+went down or a callsign that left the VUCC or WAZ lists stops the run
+unless `--allow-regression` is given. WAZ dates arrive in US form
+(m/d/yyyy) and are shown as dd-mm-yyyy.
+
+The page draws this tab from `sections` (title, about, source, columns,
+rows), so a new award is a new section in `awards.py` with no page change.
+If a list grows long it can move to a tab of its own.
+
 ## Running locally
 
 ```bash
@@ -143,6 +175,9 @@ python vudxcc.py  --output VUDXCC-latest.pdf          --json data.json
 
 # Clublog — scrapes 8 pages of the Asia Top-2000 league, ~15 s
 python clublog.py --output VUDXCC-clublog-latest.pdf  --json clublog.json
+
+# More awards (VUCC, CQ WAZ, IOTA): 27 small downloads, ~1 min
+python awards.py
 
 # Serve the page locally:
 python -m http.server 8000
@@ -166,5 +201,9 @@ Options (`clublog.py`):
 
 - Data sources: [ARRL DXCC Standings](https://www.arrl.org/dxcc-standings)
   (LoTW tab) and [Clublog DXCC League](https://clublog.org/league.php) (Clublog tab).
+  More awards tab: [ARRL VUCC Standings](https://www.arrl.org/vucc-standings),
+  the [CQ WAZ standings](https://www.n4baa.com/CURRENT_WAZ_STANDINGS.html)
+  kept by Jose N4BAA (CQ WAZ Manager), and the
+  [IOTA performance listings](https://www.iota-world.org/islands-on-the-air/performance-listings.html).
 - Callsign links go to [QRZ.com](https://www.qrz.com/db/).
 - Table layout adapted from the original VU DXCC list template by **VU2DCC**.
